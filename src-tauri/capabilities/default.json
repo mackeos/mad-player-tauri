@@ -3,7 +3,6 @@
   "description": "Main window: invoke our commands and read media files through the asset protocol.",
   "windows": ["main"],
   "permissions": [
-    "core:default",
-    "asset:default"
+    "core:default"
   ]
 }

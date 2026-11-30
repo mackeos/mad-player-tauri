@@ -98,7 +98,7 @@ def main() -> None:
     os.makedirs(args.output, exist_ok=True)
     out = os.path.join(args.output, f'{APP}-{args.version}-{args.rel}-{args.arch}.pkg.tar.zst')
     with tarfile.open(out, 'w') as tar:  # zstd applied right after
-        for name, data in (('./.PKGINFO', pkginfo), ('./.MTREE', mtree.getvalue())):
+        for name, data in (('.PKGINFO', pkginfo), ('.MTREE', mtree.getvalue())):
             info = tarfile.TarInfo(name)
             info.size = len(data.encode())
             info.mtime = int(time.time())
@@ -107,7 +107,7 @@ def main() -> None:
             dirs.sort()
             for f_ in sorted(fs):
                 p = os.path.join(r, f_)
-                tar.add(p, arcname='./' + os.path.relpath(p, work))
+                tar.add(p, arcname=os.path.relpath(p, work))
 
     # recompress with zstd: prefer the CLI (always present on Arch), fall
     # back to the python zstandard module

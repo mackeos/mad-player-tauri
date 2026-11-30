@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MadPlayer
+Exec=madplayer-tauri
+Icon=madplayer-tauri
+Categories=AudioVideo;Audio;Player;
+Comment=MadPlayer — Tauri desktop media player
+Terminal=false

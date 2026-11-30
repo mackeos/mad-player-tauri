@@ -1,0 +1,36 @@
+# Maintainer: Mackeos <29227187+mackeos@users.noreply.github.com>
+pkgname=madplayer-tauri
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='MadPlayer desktop media player (Tauri)'
+arch=('x86_64')
+url='https://github.com/mackeos/mad-player-tauri'
+license=('MIT')
+depends=('webkit2gtk-4.1' 'gtk3' 'glib2' 'gst-plugins-base' 'gst-plugins-good' 'gst-plugins-bad' 'gst-libav')
+makedepends=('rust')
+source=("git+https://github.com/mackeos/mad-player-tauri.git#tag=v${pkgver}")
+sha256sums=('SKIP')
+
+build() {
+  cd mad-player-tauri
+  cargo build --release --manifest-path src-tauri/Cargo.toml
+}
+
+package() {
+  install -Dm755 mad-player-tauri/src-tauri/target/release/madplayer-tauri \
+    "$pkgdir/usr/bin/madplayer-tauri"
+  install -Dm644 mad-player-tauri/src-tauri/icons/icon.png \
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps/madplayer-tauri.png"
+  install -Dm644 mad-player-tauri/LICENSE \
+    "$pkgdir/usr/share/licenses/madplayer-tauri/LICENSE"
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/com.mackeos.madplayer-tauri.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=MadPlayer
+Exec=madplayer-tauri
+Icon=madplayer-tauri
+Categories=AudioVideo;Audio;Player;
+Comment=MadPlayer — Tauri desktop media player
+Terminal=false
+EOF
+}
